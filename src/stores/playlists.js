@@ -15,4 +15,4 @@ export const playlists = [
     ],
     "url": "../../../stores/playlists/emo/emo-revival.js",
   },
-]
+];

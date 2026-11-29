@@ -16,6 +16,7 @@ class WindowIcon extends HTMLElement {
       "window",
       "widget",
       "app",
+      "system-app",
     ];
   }
 
@@ -85,12 +86,15 @@ class WindowIcon extends HTMLElement {
   render() {
     const icon = this.getAttribute("icon");
     const title = this.getAttribute("title");
+    const isSystemApp = this.hasAttribute("system-app");
 
-    this.style.position = "absolute";
-    this.style.top = `${this.top ? `${this.top}%` : ""}`;
-    this.style.right = `${this.right ? `${this.right}%` : ""}`;
-    this.style.bottom = `${this.bottom ? `${this.bottom}%` : ""}`;
-    this.style.left = `${this.left ? `${this.left}%` : ""}`;
+    if (!isSystemApp) {
+      this.style.position = "absolute";
+      this.style.top = `${this.top ? `${this.top}%` : ""}`;
+      this.style.right = `${this.right ? `${this.right}%` : ""}`;
+      this.style.bottom = `${this.bottom ? `${this.bottom}%` : ""}`;
+      this.style.left = `${this.left ? `${this.left}%` : ""}`;
+    }
 
     this.shadowRoot.innerHTML = `
       <style>

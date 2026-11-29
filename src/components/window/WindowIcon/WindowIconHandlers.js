@@ -2,9 +2,18 @@ const handleOpen = (component) => {
   if (component.clickCount >= 2) component.clickCount = 0;
 
   if (component.clickCount === 0) {
-    const windowContainer = component
-      .getRootNode()
-      .querySelector(`#${component.getAttribute("window")}`)
+    let windowContainer;
+
+    if (component.hasAttribute("system-app")) {
+      const page = document.documentElement.querySelector("home-page");
+      windowContainer = page
+        .shadowRoot
+        .querySelector(`#${component.getAttribute("window")}`)
+    } else {
+      windowContainer = component
+        .getRootNode()
+        .querySelector(`#${component.getAttribute("window")}`)
+    }
 
     windowContainer.style.display = "block";
     windowContainer.style.zIndex = 10;

@@ -75,21 +75,21 @@ class HomePage extends HTMLElement {
         ></window-icon>
 
         <window-icon
-          icon="${this.cassetteIcn}"
-          title="Cassette Player"
+          icon="${this.filesIcn}"
+          title="File Manager"
           bottom="1"
           left="${getWindowWidth() >= 1536 ? 10.5 : 16}"
-          window="cassette-player"
+          window="file-manager"
           widget
           app
         ></window-icon>
 
         <window-icon
           icon="${this.filesIcn}"
-          title="File Manager"
+          title="System Folder"
           bottom="1"
           left="${getWindowWidth() >= 1536 ? 17.5 : 26}"
-          window="file-manager"
+          window="system-folder"
           widget
           app
         ></window-icon>
@@ -97,8 +97,9 @@ class HomePage extends HTMLElement {
         <blogs-window id="blogs"></blogs-window>
         <microblogs-window id="micro-blogs"></microblogs-window>
         <file-manager id="file-manager"></file-manager>
+        <file-manager id="system-folder" apps></file-manager>
         <player-widget id="cassette-player"></player-widget>
-        <calculator-widget></calculator-widget>
+        <calculator-widget id="calculator"></calculator-widget>
         <change-logs id="changelogs"></change-logs>
         <blog-window closed></blog-window>
         <file-window></file-window>
