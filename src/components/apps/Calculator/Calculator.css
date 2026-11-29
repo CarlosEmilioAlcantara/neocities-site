@@ -44,15 +44,13 @@
 
 .screen {
   width: 77%;
-  height: 6em;
-  padding: 1em;
+  padding: 0.3em 0.25em;
   background-color: var(--background-color);
   border: 3.5px solid var(--foreground-color);
-}
-
-.screen p {
   font-size: 3.6rem;
   text-align: end;
+  color: var(--foreground-color);
+  outline: none;
 }
 
 .buttons {
@@ -60,7 +58,7 @@
   gap: 1.2em;
 }
 
-.buttons button {
+.buttons input {
   width: 55px;
   height: 55px;
   background-color: var(--background-color);
@@ -71,11 +69,11 @@
   cursor: pointer;
 }
 
-.buttons button:hover {
+.buttons input:hover {
   background-color: var(--accent-color);
 }
 
-.buttons button:active {
+.buttons input:active {
   background-color: var(--foreground-color);
   color: var(--background-color);
   border-color: var(--background-color);

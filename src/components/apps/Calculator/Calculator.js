@@ -1,11 +1,61 @@
+import { 
+  selectScreen, 
+  handleAppendNumber,
+  handleAppendOperator,
+} from "./CalculatorHandlers.js";
+
 class Calculator extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
+
+    this.numberInputs = [];
+    this.operatorInputs = [];
+    this.onAppendNumber = (e) => handleAppendNumber(e);
+    this.onAppendOperator = (e) => handleAppendOperator(e);
+  }
+
+  selectInputs() {
+    this.numberInputs = Array.prototype.slice.call(
+      this.shadowRoot
+      .querySelectorAll("input[type=button]:not(.operator)")
+    );
+
+    this.operatorInputs = Array.prototype.slice.call(
+      this.shadowRoot
+      .querySelectorAll("input.operator")
+    );
+  }
+
+  attachEventListeners() {
+    this.numberInputs.map((input) => 
+      input.addEventListener("click", this.onAppendNumber)
+    );
+
+    this.operatorInputs.map((input) => 
+      input.addEventListener("click", this.onAppendOperator)
+    );
+  }
+
+  detachEventListeners() {
+    this.numberInputs.map((input) => 
+      input.removeEventListener("click", this.onAppendNumber)
+    );
+
+    this.operatorInputs.map((input) => 
+      input.removeEventListener("click", this.onAppendOperator)
+    );
   }
 
   connectedCallback() {
     this.render();
+    selectScreen(this);
+    this.selectInputs();
+    this.attachEventListeners();
+  }
+
+  disconnectedCallback() {
+    this.detachEventListeners();
   }
 
   render() {
@@ -16,45 +66,53 @@ class Calculator extends HTMLElement {
       </style>
 
       <div class="calculator">
-        <div class="screen"><p class="result">0</p></div>
+        <input 
+          tabindex="-1"
+          id="screen" 
+          name="screen"  
+          class="screen" 
+          type="text"
+          value=0 
+          readonly
+        />
 
         <div class="buttons">
-          <button>C</button>
-          <button>=</button>
-          <button>/</button>
-          <button>*</button>
+          <input type="button" class="operator" value="C" />
+          <input type="button" class="operator" value="%" />
+          <input type="button" class="operator" value="/" />
+          <input type="button" class="operator" value="*" />
         </div>
 
         <div class="buttons">
-          <button>7</button>
-          <button>8</button>
-          <button>9</button>
-          <button>-</button>
+          <input type="button" value="7" />
+          <input type="button" value="8" />
+          <input type="button" value="9" />
+          <input type="button" class="operator" value="-" />
         </div>
 
         <div class="buttons">
-          <button>4</button>
-          <button>5</button>
-          <button>6</button>
-          <button>+</button>
+          <input type="button" value="4" />
+          <input type="button" value="5" />
+          <input type="button" value="6" />
+          <input type="button" class="operator" value="+" />
         </div>
 
         <div class="bottom">
           <div class="left">
             <div class="buttons">
-              <button>1</button>
-              <button>2</button>
-              <button>3</button>
+              <input type="button" value="1" />
+              <input type="button" value="2" />
+              <input type="button" value="3" />
             </div>
 
             <div class="buttons">
-              <button id="zero">0</button>
-              <button>.</button>
+              <input id="zero" type="button" value="0" />
+              <input type="button" value="." />
             </div>
           </div>
 
           <div class="buttons">
-            <button id="equal">=</button>
+            <input id="equal" class="operator" type="button" value="=" />
           </div>
         </div>
       </div>
