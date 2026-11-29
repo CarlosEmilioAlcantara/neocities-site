@@ -57,7 +57,6 @@ class FileManager extends HTMLElement {
         `${this.availableStorage.charAt(0)}, `
       )
     
-
     this.render();
   }
 
@@ -70,8 +69,14 @@ class FileManager extends HTMLElement {
 
       <window-container
         id="file-manager"
-        start-x="${getWindowWidth() > 1536 ? 350 : 240}" 
-        start-y="392"
+        start-x="${this.isAppManager 
+          ? getWindowWidth() > 1536 ? 350 : 351
+          : getWindowWidth() > 1536 ? 350 : 115
+        }" 
+        start-y="${this.isAppManager 
+          ? getWindowWidth() > 1536 ? 624 : 116
+          : 371
+        }"
         start-width="662" 
         start-height="300"
         file-manager

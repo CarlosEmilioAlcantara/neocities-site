@@ -35,8 +35,10 @@ class HomePage extends HTMLElement {
   filesIcn = 
     new URL("../../assets/icons/desktop/files.webp", import.meta.url).href;
 
-  cassetteIcn = 
-    new URL("../../assets/icons/desktop/cassette.webp", import.meta.url).href;
+  systemFolderIcn = new URL(
+    "../../assets/icons/desktop/system-folder.webp", 
+    import.meta.url
+  ).href;
 
   render() {
     this.shadowRoot.innerHTML = `
@@ -85,7 +87,7 @@ class HomePage extends HTMLElement {
         ></window-icon>
 
         <window-icon
-          icon="${this.filesIcn}"
+          icon="${this.systemFolderIcn}"
           title="System Folder"
           bottom="1"
           left="${getWindowWidth() >= 1536 ? 17.5 : 26}"

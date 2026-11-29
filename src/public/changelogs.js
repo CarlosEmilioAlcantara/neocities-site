@@ -1,8 +1,12 @@
 export const changelogs = [
   {
+    "date": "2026-11-29",
+    "log": "System folder, calculator app added",
+  },
+  {
     "date": "2026-11-28",
     "log": 
-      "Code cleanup; File structure restructuring; Fixed bug where navigating from home to radio and vice versa while still playing prevents playback.",
+      "Fixed bug where navigating from home to radio and vice versa while still playing prevents playback.",
   },
   {
     "date": "2026-11-26",

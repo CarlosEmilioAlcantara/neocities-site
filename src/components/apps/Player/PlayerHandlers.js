@@ -1,5 +1,4 @@
 import { playlists } from "../../../stores/playlists.js";
-import { navigate } from "../../../main.js";
 
 let playlist = null;
 
@@ -51,6 +50,41 @@ const playPauseMusic = (component, isPlaying, music = null) => {
   } else if (!isPlaying) {
     player.pause();
   }
+};
+
+const stopPlayback = (component) => {
+  const player = component
+    .shadowRoot
+    .querySelector("#player");
+  const circle1 = component.shadowRoot
+    .querySelector("#circle1");
+  const circle2 = component.shadowRoot
+    .querySelector("#circle2");
+  const playBtn = component.shadowRoot
+    .querySelector(".play-button");
+  const pauseBtn = component.shadowRoot
+    .querySelector(".pause-button");
+  const song = component.shadowRoot
+    .querySelector("#song")
+  const artist = component.shadowRoot
+    .querySelector("#artist")
+  const songTime = component.shadowRoot
+    .querySelector("#song-time");
+  const songDuration = component.shadowRoot
+    .querySelector("#song-duration");
+
+  circle1.style.animationPlayState = "paused";
+  circle2.style.animationPlayState = "paused";
+  playBtn.classList.remove("active");
+  pauseBtn.classList.remove("active");
+  song.innerText = "PAUSED";
+  artist.innerText = "PAUSED";
+  songTime.innerText = "00:00";
+  songDuration.innerText = "00:00";
+
+  component.isPlaying = false;
+  component.isPaused = false;
+  player.src = "";
 };
 
 const adjustReels = (component, seconds, backwards = false) => {
@@ -269,9 +303,8 @@ const handlePlaylistChange = async (component) => {
 };
 
 const handleNavigateToRadio = (component) => {
-  component.isPlaying = false;
-  component.isPaused = false;
-  navigate("/radio");
+  stopPlayback(component);
+  window.open("/#/radio", "_blank").focus();
 };
 
 export { 

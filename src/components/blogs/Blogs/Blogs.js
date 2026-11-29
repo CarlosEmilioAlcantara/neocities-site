@@ -56,7 +56,7 @@ class Blogs extends HTMLElement {
       <window-container
         id="blogs"
         start-x="${getWindowWidth() >= 1536 ? 20 : 351}" 
-        start-y="${getWindowWidth() >= 1536 ? 391 : 25}" 
+        start-y="${getWindowWidth() >= 1536 ? 371 : 25}" 
         start-width="${getWindowWidth() >= 1536 ? 300 : 335}" 
         start-height="${getWindowWidth() >= 1536 ? 385 : 335}"
         closed
