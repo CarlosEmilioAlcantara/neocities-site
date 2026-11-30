@@ -4,9 +4,10 @@ import "../../components/blogs/Blogs/Blogs.js";
 import "../../components/microblogs/MicroBlogs/MicroBlogs.js";
 import "../../components/apps/Player/PlayerApp.js";
 import "../../components/apps/Calculator/CalculatorApp.js";
+import "../../components/apps/Changelog/Changelog.js";
 import "../../components/file-manager/FileManager/FileManager.js";
 import "../../components/file-manager/FileWindow/FileWindow.js";
-import "../../components/apps/Changelog/Changelog.js";
+import "../../components/games/Snake/SnakeGame.js";
 import { getWindowWidth } from "../../utils/viewport/getWindowWidth.js";
 
 class HomePage extends HTMLElement {
@@ -98,11 +99,16 @@ class HomePage extends HTMLElement {
 
         <blogs-window id="blogs"></blogs-window>
         <microblogs-window id="micro-blogs"></microblogs-window>
+
         <file-manager id="file-manager"></file-manager>
         <file-manager id="system-folder" apps></file-manager>
+
         <player-widget id="cassette-player"></player-widget>
         <calculator-widget id="calculator"></calculator-widget>
         <change-logs id="changelogs"></change-logs>
+
+        <!-- <snake-game></snake-game> -->
+
         <blog-window closed></blog-window>
         <file-window></file-window>
       </div>
