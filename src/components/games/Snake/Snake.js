@@ -28,11 +28,11 @@ class SnakeElement extends HTMLElement {
 
       <div class="snake">
         <div class="canvas-container">
-          <canvas id="game" width="400" height="400"></canvas>
+          <canvas id="game" width="360" height="360"></canvas>
         </div>
 
         <div class="score">
-          <label>0</label>
+          <label id="score-label">0</label>
         </div>
       </div>
     `

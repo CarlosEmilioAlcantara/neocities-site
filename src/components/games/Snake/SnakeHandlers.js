@@ -3,6 +3,7 @@ import { getRandomInt } from "../../../utils/data/getRandomInt.js";
 
 let grid = 16;
 let count = 0;
+let score = 0;
 
 let snake = {
   x: 160,
@@ -18,6 +19,7 @@ let snake = {
 let apple = { x: 320, y: 320 };
 
 let canvas;
+let scoreLabel;
 let context;
 
 const getCanvas = (component) => {
@@ -25,6 +27,10 @@ const getCanvas = (component) => {
     .shadowRoot
     .querySelector("#game");
   context = canvas.getContext("2d");
+
+  scoreLabel = component
+    .shadowRoot
+    .querySelector("#score-label");
 };
 
 const main = () => {
@@ -66,6 +72,8 @@ const main = () => {
       snake.maxCells++;
       apple.x = getRandomInt(0, 25) * grid;
       apple.y = getRandomInt(0, 25) * grid;
+      score++;
+      scoreLabel.innerText = score;
     }
 
     for (let i = index + 1; i < snake.cells.length; i++) {
@@ -79,6 +87,9 @@ const main = () => {
 
         apple.x = getRandomInt(0, 25) * grid;
         apple.y = getRandomInt(0, 25) * grid;
+
+        score = 0;
+        scoreLabel.innerText = score;
       }
     }
   });
