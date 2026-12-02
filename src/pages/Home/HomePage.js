@@ -107,7 +107,7 @@ class HomePage extends HTMLElement {
         <calculator-widget id="calculator"></calculator-widget>
         <change-logs id="changelogs"></change-logs>
 
-        <snake-game></snake-game>
+        <!-- <snake-game></snake-game> -->
 
         <blog-window closed></blog-window>
         <file-window></file-window>
