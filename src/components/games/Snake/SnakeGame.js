@@ -20,7 +20,7 @@ class SnakeGame extends HTMLElement {
         id="snake-game"
         start-x="${getWindowWidth() > 1536 ? 1180 : 680}" 
         start-y="59"
-        start-width="409" 
+        start-width="459" 
         widget
       >
         <title-bar 
