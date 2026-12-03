@@ -5,6 +5,11 @@ const handleClose = (component) => {
       composed: true,
     })
   );
+
+  if (component.hasAttribute("snake")) {
+    const snake = component.getRootNode().querySelector("snake-element");
+    snake.closeGame();
+  }
 };
 
 const handleDrag = (component, e) => {

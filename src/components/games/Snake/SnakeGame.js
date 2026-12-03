@@ -22,12 +22,14 @@ class SnakeGame extends HTMLElement {
         start-y="59"
         start-width="459" 
         widget
+        closed
       >
         <title-bar 
           title="Snake" 
           slot="title-bar" 
           widget
           music-player
+          snake
         >
         </title-bar>
 

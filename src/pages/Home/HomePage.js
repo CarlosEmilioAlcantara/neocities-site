@@ -72,7 +72,7 @@ class HomePage extends HTMLElement {
           icon="${this.microBlogsIcn}"
           title="Micro Blogs"
           bottom="1"
-          left="${getWindowWidth() >= 1536 ? 5 : 7}"
+          left="${getWindowWidth() >= 1536 ? 5 : 8}"
           window="micro-blogs"
           app
         ></window-icon>
@@ -91,8 +91,18 @@ class HomePage extends HTMLElement {
           icon="${this.systemFolderIcn}"
           title="System Folder"
           bottom="1"
-          left="${getWindowWidth() >= 1536 ? 17.5 : 26}"
+          left="${getWindowWidth() >= 1536 ? 15.5 : 26}"
           window="system-folder"
+          widget
+          app
+        ></window-icon>
+
+        <window-icon
+          icon="${this.systemFolderIcn}"
+          title="Snake"
+          bottom="1"
+          left="${getWindowWidth() >= 1536 ? 20.5 : 36}"
+          window="snake"
           widget
           app
         ></window-icon>
@@ -107,7 +117,7 @@ class HomePage extends HTMLElement {
         <calculator-widget id="calculator"></calculator-widget>
         <change-logs id="changelogs"></change-logs>
 
-        <!-- <snake-game></snake-game> -->
+        <snake-game id="snake"></snake-game>
 
         <blog-window closed></blog-window>
         <file-window></file-window>

@@ -1,7 +1,8 @@
 import { 
-  main, 
-  getCanvas, 
-  handleSnakeMove,
+  initiate,
+  handleSnakeMove, 
+  handleGameStateChange, 
+  handleClose,
 } from "./SnakeHandlers.js";
 
 class SnakeElement extends HTMLElement {
@@ -10,13 +11,15 @@ class SnakeElement extends HTMLElement {
     this.attachShadow({ mode: "open" });
 
     this.onSnakeMove = (e) => handleSnakeMove(e);
+    this.onGameStateChange = (e) => handleGameStateChange(e);
+    this.closeGame = () => handleClose();
   }
 
   connectedCallback() {
     this.render();
-    window.addEventListener("keydown", this.onSnakeMove);
-    getCanvas(this);
-    requestAnimationFrame(main);
+    window.addEventListener("keyup", this.onSnakeMove);
+    window.addEventListener("keyup", this.onGameStateChange);
+    initiate(this);
   }
 
   render() {
