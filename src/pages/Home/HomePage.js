@@ -8,8 +8,8 @@ import "../../components/apps/Changelog/Changelog.js";
 import "../../components/file-manager/FileManager/FileManager.js";
 import "../../components/file-manager/FileWindow/FileWindow.js";
 import "../../components/games/Snake/SnakeGame.js";
+import "../../components/status/DateTime/DateTime.js";
 import { getWindowWidth } from "../../utils/viewport/getWindowWidth.js";
-import { fetchSiteInfo } from "../../apis/fetchSiteInfo.js";
 
 class HomePage extends HTMLElement {
   constructor() {
@@ -19,7 +19,6 @@ class HomePage extends HTMLElement {
 
   connectedCallback() {
     this.render();
-    fetchSiteInfo();
   }
 
   changelogsIcn = 
@@ -123,6 +122,8 @@ class HomePage extends HTMLElement {
 
         <blog-window closed></blog-window>
         <file-window></file-window>
+
+        <date-time></date-time>
       </div>
     `
   }
