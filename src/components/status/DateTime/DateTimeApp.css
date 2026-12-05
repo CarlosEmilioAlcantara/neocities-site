@@ -1,0 +1,14 @@
+#datetime {
+  position: relative;
+}
+
+#datetime::after {
+  content: "";
+  position: absolute;
+  top: -27px;
+  left: 3px;
+  width: 150px;
+  height: 134px;
+  background-color: var(--foreground-color);
+  z-index: -10;
+}

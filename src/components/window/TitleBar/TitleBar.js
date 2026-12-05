@@ -6,7 +6,7 @@ import {
 
 class TitleBar extends HTMLElement {
   static get observedAttributes() {
-    return ["title", "widget"];
+    return ["title", "widget", "datetime"];
   }
 
   constructor() {
@@ -15,14 +15,27 @@ class TitleBar extends HTMLElement {
 
     this.contentVisible = true;
     this.widget = false;
+    this.datetime = false;
 
     this.onClose = () => handleClose(this);
     this.onDrag = (e) => handleDrag(this, e);
     this.onMinimize = () => handleMinimize(this);
   }
 
-  attachEventListeners(widget) {
-    if (!widget) {
+  attachEventListeners() {
+    if (this.widget) {
+      this.shadowRoot
+        .querySelector(".close-button")
+        .addEventListener("click", this.onClose);
+
+      this.shadowRoot
+        .querySelector(".widget-bar")
+        .addEventListener("pointerdown", this.onDrag);
+    } else if (this.datetime) {
+      this.shadowRoot
+        .querySelector(".top")
+        .addEventListener("pointerdown", this.onDrag);
+    } else {
       this.shadowRoot
         .querySelector(".close-button")
         .addEventListener("click", this.onClose);
@@ -34,51 +47,45 @@ class TitleBar extends HTMLElement {
       this.shadowRoot
         .querySelector(".minimize-button")
         .addEventListener("click", this.onMinimize);
-    } else {
-      this.shadowRoot
-        .querySelector(".close-button")
-        .addEventListener("click", this.onClose);
-
-      this.shadowRoot
-        .querySelector(".widget-bar")
-        .addEventListener("pointerdown", this.onDrag);
     }
   }
 
-  detachEventListeners(widget) {
-    if (!widget) {
+  detachEventListeners() {
+    if (this.widget) {
       this.removeEventListener("click", this.onClose);
       this.removeEventListener("pointerdown", this.onDrag);
-      this.removeEventListener("click", this.onMinimize);
+    } else if (this.datetime) {
+      this.removeEventListener("pointerdown", this.onDrag);
     } else {
       this.removeEventListener("click", this.onClose);
       this.removeEventListener("pointerdown", this.onDrag);
+      this.removeEventListener("click", this.onMinimize);
     }
   }
   
   attributeChangedCallback(oldValue, newValue) {
     if (oldValue !== newValue) {
       this.widget = this.hasAttribute("widget");
+      this.datetime = this.hasAttribute("datetime");
       this.render();
 
-      this.attachEventListeners(this.widget);
+      this.attachEventListeners();
     }
   }
 
   connectedCallback() {
+    this.datetime = this.hasAttribute("datetime");
     this.widget = this.hasAttribute("widget");
     this.render();
-
-    this.attachEventListeners(this.widget);
+    this.attachEventListeners();
   }
 
   disconnectedCallback() {
-    this.detachEventListeners(this.widget);
+    this.detachEventListeners();
   }
 
   render() {
     const title = this.getAttribute("title");
-    this.widget = this.hasAttribute("widget");
 
     this.shadowRoot.innerHTML = `
       <style>
@@ -86,7 +93,22 @@ class TitleBar extends HTMLElement {
         @import url("${new URL("./TitleBar.css", import.meta.url)}");
       </style>
 
-      ${!this.widget ? `
+      ${this.widget ? `
+        <div class="widget-bar">
+          <button tabindex="-1" class="button close-button"></button>
+          ${title ? `<label class="title">${title}</label>` : ""}
+        </div>
+      `: this.datetime ? `
+        <div class="top">
+          <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+      ` : `
         <div class="title-bar">
           <div class="buttons">
             <button tabindex="-1" class="button close-button">
@@ -100,11 +122,6 @@ class TitleBar extends HTMLElement {
           </div>
 
           <label class="title">${title}</label>
-        </div>
-      ` : `
-        <div class="widget-bar">
-          <button tabindex="-1" class="button close-button"></button>
-          ${title ? `<label class="title">${title}</label>` : ""}
         </div>
       `}
     `;

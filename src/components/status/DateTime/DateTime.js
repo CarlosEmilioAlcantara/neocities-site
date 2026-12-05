@@ -22,21 +22,11 @@ class DateTime extends HTMLElement {
       </style>
 
       <div class="datetime">
-        <div class="top">
-          <ul>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-          </ul>
-        </div>
-
         <div class="time">
-          <p id="hour"></p>
-          <p id="minutes"></p>
-          <p id="seconds"></p>
-          <p id="daytime"></p>
+          <p id="hour">00:</p>
+          <p id="minutes">00:</p>
+          <p id="seconds">00</p>
+          <p id="daytime"> AM</p>
         </div>
 
         <div class="date">

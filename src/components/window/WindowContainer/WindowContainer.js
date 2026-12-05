@@ -22,6 +22,7 @@ class WindowContainer extends HTMLElement {
       "active",
       "closed",
       "widget",
+      "datetime",
     ];
   }
 
@@ -33,6 +34,7 @@ class WindowContainer extends HTMLElement {
     this.y = 0;
     this.contentVisible = true;
     this.widget = false;
+    this.datetime = false;
 
     this.onFocus = () => handleFocus(this);
     this.onUnfocus = (e) => handleUnfocus(this, e);
@@ -46,8 +48,19 @@ class WindowContainer extends HTMLElement {
     this.onResizeEnd = () => handleResizeEnd(this);
   }
 
-  attachEventListeners(widget) {
-    if (!widget) {
+  attachEventListeners() {
+    if (this.widget) {
+      this.addEventListener("window-close", this.onClose);
+      this.addEventListener("window-drag", this.onDragStart);
+
+      this.shadowRoot
+        .querySelector(".widget")
+        .addEventListener("pointerdown", this.onFocus);
+
+      window.addEventListener("pointerdown", this.onUnfocus);
+    } else if (this.datetime) {
+      this.addEventListener("window-drag", this.onDragStart);
+    } else if (!this.datetime || !this.widget) {
       this.addEventListener("window-close", this.onClose);
       this.addEventListener("window-minimize", this.onMinimize);
       this.addEventListener("window-drag", this.onDragStart);
@@ -63,20 +76,17 @@ class WindowContainer extends HTMLElement {
         .addEventListener("pointerdown", this.onFocus);
 
       window.addEventListener("pointerdown", this.onUnfocus);
-    } else {
-      this.addEventListener("window-close", this.onClose);
-      this.addEventListener("window-drag", this.onDragStart);
-
-      this.shadowRoot
-        .querySelector(".widget")
-        .addEventListener("pointerdown", this.onFocus);
-
-      window.addEventListener("pointerdown", this.onUnfocus);
     }
   }
 
-  detachEventListeners(widget) {
-    if (!widget) {
+  detachEventListeners() {
+    if (this.widget) {
+      this.addEventListener("window-close", this.onClose);
+      this.removeEventListener("window-drag", this.onDragStart);
+      window.removeEventListener("pointerdown", this.onUnfocus);
+    } else if (this.datetime) {
+      this.removeEventListener("window-drag", this.onDragStart);
+    } else if (!this.datetime || !this.widget) {
       this.removeEventListener("window-close", this.onClose);
       this.removeEventListener("window-minimize", this.onMinimize);
       this.removeEventListener("window-drag", this.onDragStart);
@@ -86,10 +96,6 @@ class WindowContainer extends HTMLElement {
       window.removeEventListener("pointerup", this.onResizeEnd);
       window.removeEventListener("pointermove", this.onDrag);
       window.removeEventListener("pointerup", this.onDragEnd);
-      window.removeEventListener("pointerdown", this.onUnfocus);
-    } else {
-      this.addEventListener("window-close", this.onClose);
-      this.removeEventListener("window-drag", this.onDragStart);
       window.removeEventListener("pointerdown", this.onUnfocus);
     }
   }
@@ -102,11 +108,12 @@ class WindowContainer extends HTMLElement {
       this.width = Number(this.getAttribute("start-width")) || 200;
       this.height = Number(this.getAttribute("start-height")) || 100;
 
+      this.widget = this.hasAttribute("widget");
+      this.datetime = this.hasAttribute("datetime");
+
       this.render();
       isActiveOnStart(this);
-
-      this.widget = this.hasAttribute("widget");
-      this.attachEventListeners(this.widget);
+      this.attachEventListeners();
     }
   }
   
@@ -117,15 +124,16 @@ class WindowContainer extends HTMLElement {
     this.width = Number(this.getAttribute("start-width")) || 200;
     this.height = Number(this.getAttribute("start-height")) || 100;
 
+    this.widget = this.hasAttribute("widget");
+    this.datetime = this.hasAttribute("datetime");
+
     this.render();
     isActiveOnStart(this);
-
-    this.widget = this.hasAttribute("widget");
-    this.attachEventListeners(this.widget);
+    this.attachEventListeners();
   }
 
   disconnectedCallback() {
-    this.detachEventListeners(this.widget);
+    this.detachEventListeners();
   }
 
   render() {
@@ -141,19 +149,18 @@ class WindowContainer extends HTMLElement {
       this.style.height = `${this.height}px`;
     }
 
-    this.widget = this.hasAttribute("widget");
-
     this.shadowRoot.innerHTML = `
       <style>
         @import url("${new URL("../../../index.css", import.meta.url)}");
         @import url("${new URL("./WindowContainer.css", import.meta.url)}");
       </style>
 
-      <div class="${this.widget ? 'widget' : 'window'}">
+      <div class="${(this.widget || this.datetime) ? 'widget' : 'window'}">
         <slot name="title-bar" id="title-bar"></slot>
         <slot name="window-content" class="window-content"></slot>
 
-        ${!this.widget ? `
+        ${(this.widget || this.datetime) ? `
+        ` : `
           <div class="resize resize-n" data-resize="n"></div>
           <div class="resize resize-e" data-resize="e"></div>
           <div class="resize resize-s" data-resize="s"></div>
@@ -163,7 +170,7 @@ class WindowContainer extends HTMLElement {
           <div class="resize resize-se" data-resize="se"></div>
           <div class="resize resize-sw" data-resize="sw"></div>
           <div class="resize resize-nw" data-resize="nw"></div>
-        ` : ``}
+        `}
       </div>
     `;
   }

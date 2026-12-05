@@ -1,7 +1,4 @@
 .datetime {
-  position: absolute;
-  bottom: 5px;
-  right: 15px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -9,7 +6,6 @@
   width: 150px;
   border: 1px solid var(--foreground-color);
   background-color: var(--background-color);
-  box-shadow: 3px 3px 0 0 var(--foreground-color);
 }
 
 .datetime .top {

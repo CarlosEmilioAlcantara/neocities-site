@@ -8,7 +8,7 @@ import "../../components/apps/Changelog/Changelog.js";
 import "../../components/file-manager/FileManager/FileManager.js";
 import "../../components/file-manager/FileWindow/FileWindow.js";
 import "../../components/games/Snake/SnakeGame.js";
-import "../../components/status/DateTime/DateTime.js";
+import "../../components/status/DateTime/DateTimeApp.js";
 import { getWindowWidth } from "../../utils/viewport/getWindowWidth.js";
 
 class HomePage extends HTMLElement {
@@ -123,7 +123,7 @@ class HomePage extends HTMLElement {
         <blog-window closed></blog-window>
         <file-window></file-window>
 
-        <date-time></date-time>
+        <date-time-app></date-time-app>
       </div>
     `
   }
