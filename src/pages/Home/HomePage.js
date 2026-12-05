@@ -5,10 +5,11 @@ import "../../components/microblogs/MicroBlogs/MicroBlogs.js";
 import "../../components/apps/Player/PlayerApp.js";
 import "../../components/apps/Calculator/CalculatorApp.js";
 import "../../components/apps/Changelog/Changelog.js";
+import "../../components/apps/DateTime/DateTimeApp.js";
+import "../../components/apps/Power/PowerApp.js";
 import "../../components/file-manager/FileManager/FileManager.js";
 import "../../components/file-manager/FileWindow/FileWindow.js";
 import "../../components/games/Snake/SnakeGame.js";
-import "../../components/status/DateTime/DateTimeApp.js";
 import { getWindowWidth } from "../../utils/viewport/getWindowWidth.js";
 
 class HomePage extends HTMLElement {
@@ -124,6 +125,7 @@ class HomePage extends HTMLElement {
         <file-window></file-window>
 
         <date-time-app></date-time-app>
+        <power-app></power-app>
       </div>
     `
   }

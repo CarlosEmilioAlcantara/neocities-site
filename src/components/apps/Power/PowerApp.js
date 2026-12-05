@@ -1,10 +1,9 @@
-import "./DateTime.js";
 import "../../window/WindowContainer/WindowContainer.js";
 import "../../window/TitleBar/TitleBar.js";
 import "../../window/WindowContent/WindowContent.js";
 import { getWindowWidth } from "../../../utils/viewport/getWindowWidth.js";
 
-class DateTimeApp extends HTMLElement {
+class PowerApp extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
@@ -16,32 +15,24 @@ class DateTimeApp extends HTMLElement {
 
   render() {
     this.shadowRoot.innerHTML = `
-      <style>
-        @import url("${new URL("../../../index.css", import.meta.url)}");
-        @import url("${new URL("./DateTimeApp.css", import.meta.url)}");
-      </style>
-
       <window-container
         id="datetime"
         start-x="${getWindowWidth() > 1536 ? 1680 : 1156}" 
-        start-y="59"
-        start-width="150"
-        start-height="126"
+        start-y="159"
         datetime
       >
         <title-bar 
-          title="Calendar" 
           slot="title-bar" 
-          datetime 
+          datetime
         >
         </title-bar>
 
         <window-content slot="window-content" widget>
-          <date-time></date-time>
+          <p>Exit</p>
         </window-content>
       </window-container>        
     `
   }
 }
 
-customElements.define("date-time-app", DateTimeApp);
+customElements.define("power-app", PowerApp);
