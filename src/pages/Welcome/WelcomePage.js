@@ -57,6 +57,7 @@ class WelcomePage extends HTMLElement {
             <div class="inputs top">
               <label for="username">Username</label>
               <input 
+                type="text"
                 id="username" 
                 name="username" 
                 spellcheck="false" 
@@ -67,6 +68,7 @@ class WelcomePage extends HTMLElement {
             <div class="inputs bottom">
               <label for="password">Password</label>
               <input 
+                type="password"
                 id="password" 
                 name="password" 
                 spellcheck="false" 
