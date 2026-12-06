@@ -4,28 +4,40 @@ import "../../components/window/TitleBar/TitleBar.js";
 import "../../components/window/WindowContent/WindowContent.js";
 import "../../components/window/WindowIcon/WindowIcon.js";
 import "../../components/ui/Button/Button.js";
+import "../../components/ui/Alert/Alert.js";
 import { navigate } from "../../main.js";
-import { getWindowWidth } from "../../utils/viewport/getWindowWidth.js";
 
 class WelcomePage extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-
-    this.alertShow = false;
   }
   
   connectedCallback() {
     this.render();
 
     const button = this.shadowRoot.querySelector("ui-button");
+    const alert = this.shadowRoot.querySelector("alert-box");
+
+    const username = this.shadowRoot.querySelector("#username");
+    const password = this.shadowRoot.querySelector("#password");
   
     button.action = () => {
+      if (username.value !== "Snibbenings") {
+        alert.setAttribute("message", "Username is incorrect");
+        alert.removeAttribute("closed");
+        return;
+      }
+
+      if (password.value !== "incorrect") {
+        alert.setAttribute("message", "Password is incorrect");
+        alert.removeAttribute("closed");
+        return;
+      }
+
       navigate("/home");
     };
   }
-
-  info = new URL("../../assets/icons/desktop/info.webp", import.meta.url).href;
 
   render() {
     this.shadowRoot.innerHTML = `
@@ -40,58 +52,48 @@ class WelcomePage extends HTMLElement {
           warning="true"
         ></alert-banner>
 
-        <window-icon
-          icon=${this.info}
-          title="Greetings"
-          bottom="1"
-          left="1"
-          window="greetings"
-        ></window-icon>
+        <div class="login-container">
+          <div class="login">
+            <div class="inputs top">
+              <label for="username">Username</label>
+              <input 
+                id="username" 
+                name="username" 
+                spellcheck="false" 
+                autocomplete="off"
+              />
+            </div>
 
-        <window-container 
-          id="greetings" 
-          start-x="${getWindowWidth() >= 1536 ? 650 : 400}" 
-          start-y="${getWindowWidth() >= 1536 ? 220 : 105}" 
-          start-width="600" 
-          start-height="600"
-          active
-        >
-          <title-bar title="Greetings" slot="title-bar"></title-bar>
+            <div class="inputs bottom">
+              <label for="password">Password</label>
+              <input 
+                id="password" 
+                name="password" 
+                spellcheck="false" 
+                autocomplete="off"
+              />
+            </div>
 
-          <window-content slot="window-content" center>
-            <img 
-              alt="yuuri-yapping" 
-              src="../../assets/images/yuuri-yapping.jpg" 
-            />
+            <ui-button label="Log In"></ui-button>
+          </div>
+        </div>
 
-            <p style="text-align: center;">
-              Hello! If you've somehow found this site, welcome!
-              This is my personal homepage/space/land/territory/structure 
-              on the internet where I intend to write and talk about whatever 
-              interests me or comes to my mind at the moment :^)
-            </p>
+        <div class="note-container">
+          <div class="note-shadow"></div>
 
-            <p style="text-align: center;">
-              Obviously there's not much here yet, but I intend to have all
-              kinds of fun things here, such as:
-            </p>
+          <div class="note-border">
+            <div class="note">
+              <p>Username: Snibbenings</p>
+              <p>Password: incorrect</p>
+            </div>
+          </div>
+        </div>
 
-            <ul>
-              <li>Blog posts - so I can yap</li>
-              <li>Microblog posts - so I can vent</li>
-              <li>
-                Radio - so I can show off my totally niche and cool music taste
-              </li>
-              <li>Favorites page, shrines, etc.</li>
-            </ul>
-
-            <ui-button 
-              label="ENTER"
-            >
-            </ui-button>
-
-          </window-content>
-        </window-container>
+        <alert-box 
+          variant="warning" 
+          message="${this.alertMessage}"
+          closed
+        ></alert-box>
       </div>
     `;
   }

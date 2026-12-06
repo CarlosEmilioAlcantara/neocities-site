@@ -1,4 +1,10 @@
 :host {
+  position: absolute;
+  top: 50%;
+  bottom: 50%;
+}
+
+:host([closed]) {
   display: none;
   pointer-events: none;
 }

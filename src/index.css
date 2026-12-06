@@ -43,6 +43,11 @@
   background-position: 0px 0px, 2.5px 2.5px;
 }
 
+::selection {
+  background-color: var(--foreground-color);
+  color: var(--background-color);
+}
+
 *{
   margin: 0;
   padding: 0;

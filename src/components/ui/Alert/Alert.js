@@ -17,7 +17,7 @@ class Alert extends HTMLElement {
       this.shadowRoot
         .querySelector("ui-button")
         .action = () => {
-          this.style.display = "none";
+          this.setAttribute("closed" , "");
         }
     }
   }
@@ -28,7 +28,7 @@ class Alert extends HTMLElement {
     this.shadowRoot
       .querySelector("ui-button")
       .action = () => {
-        this.style.display = "none";
+        this.setAttribute("closed" , "");
       }
   }
 
