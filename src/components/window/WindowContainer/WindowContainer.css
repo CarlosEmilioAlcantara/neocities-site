@@ -111,3 +111,8 @@
 :host([file-manager]) {
   max-height: 243px;
 }
+
+:host([power]) .widget {
+  display: flex;
+  gap: 1em;
+}

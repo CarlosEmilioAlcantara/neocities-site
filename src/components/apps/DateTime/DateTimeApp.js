@@ -23,7 +23,7 @@ class DateTimeApp extends HTMLElement {
 
       <window-container
         id="datetime"
-        start-x="${getWindowWidth() > 1536 ? 1680 : 1156}" 
+        start-x="${getWindowWidth() > 1536 ? 1720 : 1190}" 
         start-y="59"
         start-width="150"
         start-height="126"

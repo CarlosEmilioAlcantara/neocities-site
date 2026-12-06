@@ -43,6 +43,14 @@ class HomePage extends HTMLElement {
     import.meta.url
   ).href;
 
+  snakeIcn = new URL(
+    "../../assets/icons/desktop/snake2.webp", import.meta.url
+  ).href;
+
+  powerIcn = new URL(
+    "../../assets/icons/desktop/power.webp", import.meta.url
+  ).href;
+
   render() {
     this.shadowRoot.innerHTML = `
       <style>
@@ -93,18 +101,28 @@ class HomePage extends HTMLElement {
           icon="${this.systemFolderIcn}"
           title="System Folder"
           bottom="1"
-          left="${getWindowWidth() >= 1536 ? 15.5 : 26}"
+          left="${getWindowWidth() >= 1536 ? 16.5 : 26}"
           window="system-folder"
           widget
           app
         ></window-icon>
 
         <window-icon
-          icon="${this.systemFolderIcn}"
+          icon="${this.snakeIcn}"
           title="Snake"
           bottom="1"
-          left="${getWindowWidth() >= 1536 ? 20.5 : 36}"
+          left="${getWindowWidth() >= 1536 ? 23.5 : 36}"
           window="snake"
+          widget
+          app
+        ></window-icon>
+
+        <window-icon
+          icon="${this.powerIcn}"
+          title="Power"
+          bottom="1"
+          left="${getWindowWidth() >= 1536 ? 95.5 : 94}"
+          window="power"
           widget
           app
         ></window-icon>
@@ -125,7 +143,7 @@ class HomePage extends HTMLElement {
         <file-window></file-window>
 
         <date-time-app></date-time-app>
-        <power-app></power-app>
+        <power-app id="power"></power-app>
       </div>
     `
   }

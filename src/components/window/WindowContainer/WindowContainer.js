@@ -23,6 +23,7 @@ class WindowContainer extends HTMLElement {
       "closed",
       "widget",
       "datetime",
+      "power",
     ];
   }
 
@@ -35,6 +36,7 @@ class WindowContainer extends HTMLElement {
     this.contentVisible = true;
     this.widget = false;
     this.datetime = false;
+    this.power = false;
 
     this.onFocus = () => handleFocus(this);
     this.onUnfocus = (e) => handleUnfocus(this, e);
@@ -58,7 +60,7 @@ class WindowContainer extends HTMLElement {
         .addEventListener("pointerdown", this.onFocus);
 
       window.addEventListener("pointerdown", this.onUnfocus);
-    } else if (this.datetime) {
+    } else if (this.datetime || this.power) {
       this.addEventListener("window-drag", this.onDragStart);
     } else if (!this.datetime || !this.widget) {
       this.addEventListener("window-close", this.onClose);
@@ -84,7 +86,7 @@ class WindowContainer extends HTMLElement {
       this.addEventListener("window-close", this.onClose);
       this.removeEventListener("window-drag", this.onDragStart);
       window.removeEventListener("pointerdown", this.onUnfocus);
-    } else if (this.datetime) {
+    } else if (this.datetime || this.power) {
       this.removeEventListener("window-drag", this.onDragStart);
     } else if (!this.datetime || !this.widget) {
       this.removeEventListener("window-close", this.onClose);
@@ -110,6 +112,7 @@ class WindowContainer extends HTMLElement {
 
       this.widget = this.hasAttribute("widget");
       this.datetime = this.hasAttribute("datetime");
+      this.power = this.hasAttribute("power");
 
       this.render();
       isActiveOnStart(this);
@@ -126,6 +129,7 @@ class WindowContainer extends HTMLElement {
 
     this.widget = this.hasAttribute("widget");
     this.datetime = this.hasAttribute("datetime");
+    this.power = this.hasAttribute("power");
 
     this.render();
     isActiveOnStart(this);
@@ -155,11 +159,14 @@ class WindowContainer extends HTMLElement {
         @import url("${new URL("./WindowContainer.css", import.meta.url)}");
       </style>
 
-      <div class="${(this.widget || this.datetime) ? 'widget' : 'window'}">
+      <div class="${(this.widget || this.datetime || this.power) 
+        ? 'widget' 
+        : 'window'
+      }">
         <slot name="title-bar" id="title-bar"></slot>
         <slot name="window-content" class="window-content"></slot>
 
-        ${(this.widget || this.datetime) ? `
+        ${(this.widget || this.datetime || this.power) ? `
         ` : `
           <div class="resize resize-n" data-resize="n"></div>
           <div class="resize resize-e" data-resize="e"></div>

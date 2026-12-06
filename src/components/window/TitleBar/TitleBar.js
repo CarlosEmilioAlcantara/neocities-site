@@ -6,7 +6,7 @@ import {
 
 class TitleBar extends HTMLElement {
   static get observedAttributes() {
-    return ["title", "widget", "datetime"];
+    return ["title", "widget", "datetime", "power"];
   }
 
   constructor() {
@@ -16,6 +16,7 @@ class TitleBar extends HTMLElement {
     this.contentVisible = true;
     this.widget = false;
     this.datetime = false;
+    this.power = false;
 
     this.onClose = () => handleClose(this);
     this.onDrag = (e) => handleDrag(this, e);
@@ -34,6 +35,10 @@ class TitleBar extends HTMLElement {
     } else if (this.datetime) {
       this.shadowRoot
         .querySelector(".top")
+        .addEventListener("pointerdown", this.onDrag);
+    } else if (this.power) {
+      this.shadowRoot
+        .querySelector(".beside")
         .addEventListener("pointerdown", this.onDrag);
     } else {
       this.shadowRoot
@@ -56,6 +61,8 @@ class TitleBar extends HTMLElement {
       this.removeEventListener("pointerdown", this.onDrag);
     } else if (this.datetime) {
       this.removeEventListener("pointerdown", this.onDrag);
+    } else if (this.power) {
+      this.removeEventListener("pointerdown", this.onDrag);
     } else {
       this.removeEventListener("click", this.onClose);
       this.removeEventListener("pointerdown", this.onDrag);
@@ -67,6 +74,7 @@ class TitleBar extends HTMLElement {
     if (oldValue !== newValue) {
       this.widget = this.hasAttribute("widget");
       this.datetime = this.hasAttribute("datetime");
+      this.power = this.hasAttribute("power");
       this.render();
 
       this.attachEventListeners();
@@ -76,6 +84,7 @@ class TitleBar extends HTMLElement {
   connectedCallback() {
     this.datetime = this.hasAttribute("datetime");
     this.widget = this.hasAttribute("widget");
+    this.power = this.hasAttribute("power");
     this.render();
     this.attachEventListeners();
   }
@@ -98,7 +107,7 @@ class TitleBar extends HTMLElement {
           <button tabindex="-1" class="button close-button"></button>
           ${title ? `<label class="title">${title}</label>` : ""}
         </div>
-      `: this.datetime ? `
+      ` : this.datetime ? `
         <div class="top">
           <ul>
             <li></li>
@@ -107,6 +116,9 @@ class TitleBar extends HTMLElement {
             <li></li>
             <li></li>
           </ul>
+        </div>
+      ` : this.power ? `
+        <div class="beside">
         </div>
       ` : `
         <div class="title-bar">

@@ -11,6 +11,8 @@ export const getTime = () => {
   } else if (hour === 0) {
     hour = 12;
     daytime = "AM";
+  } else {
+    daytime = "AM";
   }
 
   minutes = minutes < 10 ? "0" + minutes : minutes;

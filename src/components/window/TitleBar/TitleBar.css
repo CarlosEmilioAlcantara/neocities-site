@@ -167,3 +167,10 @@
   border-radius: 5.5px;
   background-color: var(--unfocused);
 }
+
+:host([power]) {
+  position: absolute;
+  top: -35px;
+  right: 1px;
+  width: 100%;
+}
