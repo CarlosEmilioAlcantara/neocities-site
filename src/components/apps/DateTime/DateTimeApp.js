@@ -30,6 +30,7 @@ class DateTimeApp extends HTMLElement {
         datetime
       >
         <title-bar 
+          title="Date and Time"
           slot="title-bar" 
           datetime 
         >
