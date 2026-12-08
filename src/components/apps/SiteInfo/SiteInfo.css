@@ -1,0 +1,48 @@
+table {
+  padding: 1.3em 3em;
+}
+
+table p {
+  font-size: 2.2rem;
+}
+
+.os {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+}
+
+table .top td {
+  padding-bottom: 1em;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+}
+
+#design {
+  gap: 2.7em;
+}
+
+hr {
+  background-color: var(--foreground-color);
+  height: 2.5px;
+}
+
+img {
+  width: 3em;
+}
+
+.hit-count {
+  gap: 1em;
+}
+
+.hit-count img {
+  width: 4em;
+}
+
+.counts td {
+  width: 26%;
+}

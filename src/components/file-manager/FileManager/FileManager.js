@@ -48,7 +48,7 @@ class FileManager extends HTMLElement {
     )
 
     this.availableStorage = String(
-      8678 - Math.floor((this.filesLength + this.appsLength) * 0.62)
+      8678 - Math.floor((this.filesLength + this.appsLength) * 620)
     )
 
     this.formattedAvailableStorage = this.availableStorage

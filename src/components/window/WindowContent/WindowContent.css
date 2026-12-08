@@ -33,3 +33,7 @@
   gap: 0;
   max-height: 200px;
 }
+
+:host([site-info]) .window-content {
+  padding: 0;
+}

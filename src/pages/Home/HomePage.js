@@ -7,6 +7,7 @@ import "../../components/apps/Calculator/CalculatorApp.js";
 import "../../components/apps/Changelog/Changelog.js";
 import "../../components/apps/DateTime/DateTimeApp.js";
 import "../../components/apps/Power/PowerApp.js";
+import "../../components/apps/SiteInfo/SiteInfoApp.js";
 import "../../components/file-manager/FileManager/FileManager.js";
 import "../../components/file-manager/FileWindow/FileWindow.js";
 import "../../components/games/Snake/SnakeGame.js";
@@ -45,6 +46,10 @@ class HomePage extends HTMLElement {
 
   snakeIcn = new URL(
     "../../assets/icons/desktop/snake2.webp", import.meta.url
+  ).href;
+
+  systemIcn = new URL(
+    "../../assets/icons/desktop/system.webp", import.meta.url
   ).href;
 
   powerIcn = new URL(
@@ -118,6 +123,15 @@ class HomePage extends HTMLElement {
         ></window-icon>
 
         <window-icon
+          icon="${this.systemIcn}"
+          title="System Info"
+          bottom="1"
+          left="${getWindowWidth() >= 1536 ? 89 : 86}"
+          window="site-info"
+          app
+        ></window-icon>
+
+        <window-icon
           icon="${this.powerIcn}"
           title="Power"
           bottom="1"
@@ -144,6 +158,7 @@ class HomePage extends HTMLElement {
 
         <date-time-app></date-time-app>
         <power-app id="power"></power-app>
+        <site-info-app id="site-info"></site-info-app>
       </div>
     `
   }

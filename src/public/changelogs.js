@@ -1,6 +1,10 @@
 export const changelogs = [
   {
     "date": "2026-11-29",
+    "log": "System info app",
+  },
+  {
+    "date": "2026-11-29",
     "log": 'Snake game; Date and Time widget; Power app; "Log in form"',
   },
   {
