@@ -1,6 +1,5 @@
 import { fetchFiles } from "../../../apis/fetchFiles.js";
 import { fetchApps } from "../../../apis/fetchApps.js";
-import { fetchSiteInfo } from "../../../apis/fetchSiteInfo.js";
 
 class SiteInfo extends HTMLElement {
   constructor() {
@@ -16,7 +15,6 @@ class SiteInfo extends HTMLElement {
   }
 
   async connectedCallback() {
-    // this.siteInfo = await fetchSiteInfo();
     this.files = await fetchFiles();
     this.apps = await fetchApps();
     this.filesLength = this.files.length;

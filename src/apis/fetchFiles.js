@@ -6,6 +6,6 @@ export const fetchFiles = async () => {
     const data = await fetchAPI(files, true);
     return data;
   } catch (err) {
-    console.log(error);
+    console.log(err);
   }
 }

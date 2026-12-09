@@ -233,11 +233,6 @@ class Player extends HTMLElement {
           </div>
         </div>
 
-        <!--
-          <div class="runtime">
-          </div>      
-         -->
-
         <div class="controls-wrapper">
           <div class="controls">
             <div class="above">
