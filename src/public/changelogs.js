@@ -1,6 +1,6 @@
 export const changelogs = [
   {
-    "date": "2026-11-29",
+    "date": "2026-12-8",
     "log": "System info app",
   },
   {
