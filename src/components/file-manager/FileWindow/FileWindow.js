@@ -40,7 +40,7 @@ class FileWindow extends HTMLElement {
         start-x="430"
         start-y="25"
         start-width="400"
-        start-height="700"
+        start-height="300"
       >
         <title-bar title="${filename}" slot="title-bar"></title-bar>
 

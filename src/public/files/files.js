@@ -1,3 +1,5 @@
 export const files = [
-  "../public/files/about-site.json",
+  "../public/files/snibbyos.json",
+  "../public/files/snibbenings.json",
+  "../public/files/on-ai.json",
 ]
