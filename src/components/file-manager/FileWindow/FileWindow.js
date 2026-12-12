@@ -1,6 +1,7 @@
 import "../../window/WindowContainer/WindowContainer.js";
 import "../../window/WindowContent/WindowContent.js";
 import "../../window/TitleBar/TitleBar.js";
+import "../../image/Image.js";
 
 class FileWindow extends HTMLElement {
   static get observedAttributes() {
@@ -39,17 +40,20 @@ class FileWindow extends HTMLElement {
         id="${filename}"
         start-x="430"
         start-y="25"
-        start-width="400"
-        start-height="300"
+        start-width="520"
+        start-height="${
+          filename === 'snibbyOS.txt' 
+            ? 367 
+          : filename === 'acknowledgements.txt'
+            ? 266
+          : 600
+        }"
+        file-window
       >
         <title-bar title="${filename}" slot="title-bar"></title-bar>
 
-        <window-content slot="window-content" center>
-          <div class="content">
-            ${content ? `${content.map((element) => 
-              `${element}`).join("")
-            }` : ''}
-          </div>
+        <window-content slot="window-content" file-window>
+          ${content}
         </window-content>
       </window-container>
     `

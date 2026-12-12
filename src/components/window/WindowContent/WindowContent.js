@@ -1,6 +1,6 @@
 class WindowContent extends HTMLElement {
   static get observedAttributes() {
-    return ["center", "right", "widget"];
+    return ["center", "right", "widget", "file-window"];
   }
 
   attributeChangedCallback(oldValue, newValue) {

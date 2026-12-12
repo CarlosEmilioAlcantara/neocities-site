@@ -1,12 +1,4 @@
 {
   "name": "snibbyOS.txt",
-  "content": [
-    "<p>SnibbyOS is a 9-bit Operating System made to run directly via the wire on your machina.</p>",
-    "<p>It is inspired by old operating systems found in the other world, most notably System 6.</p>",
-    "<p>However it also manifests the admin's ideations, quirks, and odd fixations (the admin insisted that all windows must float).</p>",
-    "<p>SnibbyOS was made by the admin as a way to broadcast their signals via the wire.</p>",
-    "<p>These signals may or may not contain odd or random frequencies (they won't hurt your brain though!).</p>",
-    "<p>It is still a debate what these signals mean or if they mean anything or why the admin even decided to broadcast them.</p>",
-    "<p>The admin however likes to remind anyone who may receive these signals that it really doesn't matter that it doesn't matter.</p>"
-  ]
+  "content": "<p>SnibbyOS is a 9-bit operating system made to run directly via the wire on your machina.</p>\n<p>It is inspired by old operating systems found in the other world&#44; most notably System 6.</p>\n <p>However it also manifests the admin's ideations&#44; quirks&#44; and odd fixations (the admin insisted that all windows must float).</p>\n <p>SnibbyOS was made by the admin as a way to broadcast their signals via the wire.</p>\n <p>These signals may or may not contain odd or random frequencies (they won't hurt your brain though!).</p>\n <p>It is still a debate what these signals mean or if they mean anything or why the admin even decided to broadcast them.</p>\n <p>The admin however likes to remind anyone who may receive these signals that it really doesn't matter that it doesn't matter.</p>"
 }

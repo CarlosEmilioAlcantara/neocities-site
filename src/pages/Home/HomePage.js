@@ -53,7 +53,7 @@ class HomePage extends HTMLElement {
   ).href;
 
   powerIcn = new URL(
-    "../../assets/icons/desktop/power.webp", import.meta.url
+    "../../assets/icons/desktop/power3.webp", import.meta.url
   ).href;
 
   render() {
@@ -139,6 +139,7 @@ class HomePage extends HTMLElement {
           window="power"
           widget
           app
+          power
         ></window-icon>
 
         <blogs-window id="blogs"></blogs-window>

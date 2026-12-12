@@ -1,10 +1,5 @@
 {
   "name": "on-ai.txt",
-  "content": [
-    "<p>In the admin's own world, certain machinations exist that purportedly showcase an intelligence much like a sentient being.</p>",
-    "<p>These machinations are used by the individuals of the other world for various purposes.</p>",
-    "<p>The admin admits that they have made use of these machinations early on to produce SnibbyOS.</p>",
-    "<p>They have however made a vow to never make use of such machinations ever again in the pursuit of personal endeavors.</p>",
-    "<p>The admin had sent this signal once, `I don't mind if you use AI, I've used it, but for me nowadays a personal project just doesn't feel personal if I personally didn't make it all with my own two hands`.</p>"
-  ]
+  "content": "<ui-image src='../../assets/images/ai.webp' figure='Technology from the other world' alt='AI'></ui-image>\n <p>In the admin's own world&#44; certain machinations exist that purportedly showcase an intelligence much like a sentient being.</p>\n <p>These machinations are used by the individuals of the other world for various purposes.</p>\n <p>The admin admits that they have made use of these machinations early on to produce SnibbyOS.</p>\n <p>They have however made a vow to never make use of such machinations ever again in the pursuit of personal endeavors.</p>\n <p>The admin had sent this signal once, `I don't mind if you use AI&#44; I've used it&#44; but for me nowadays a personal project just doesn't feel personal if I personally didn't make it all with my own two hands`.</p>"
+  
 }

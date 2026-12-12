@@ -11,14 +11,6 @@
   overflow: auto;
 }
 
-:host([center]) .window-content {
-  align-items: center;
-}
-
-:host([right]) .window-content {
-  align-items: end;
-}
-
 .widget-content {
   display: flex;
   flex-direction: column;
@@ -26,6 +18,14 @@
   height: 100%;
   min-width: 0;
   min-height: 0;
+}
+
+:host([center]) .window-content {
+  align-items: center;
+}
+
+:host([right]) .window-content {
+  align-items: end;
 }
 
 :host([file-manager]) .window-content {
@@ -36,4 +36,8 @@
 
 :host([site-info]) .window-content {
   padding: 0;
+}
+
+:host([file-window]) .window-content {
+  max-height: 560px;
 }

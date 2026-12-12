@@ -80,14 +80,6 @@
   cursor: nwse-resize;
 }
 
-/*
-::slotted(window-content) {
-  min-width: 0;
-  min-height: 0;
-  flex: 1;
-}
-*/
-
 :host {
   z-index: 10;
 }
@@ -115,4 +107,8 @@
 :host([power]) .widget {
   display: flex;
   gap: 1em;
+}
+
+:host([file-window]) {
+  max-height: 600px;
 }

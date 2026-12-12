@@ -17,6 +17,7 @@ class WindowIcon extends HTMLElement {
       "widget",
       "app",
       "system-app",
+      "power"
     ];
   }
 
