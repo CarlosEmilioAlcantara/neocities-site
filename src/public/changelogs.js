@@ -1,5 +1,9 @@
 export const changelogs = [
   {
+    "date": "2026-12-13",
+    "log": "Guestbook app; Messages are appreciated!",
+  },
+  {
     "date": "2026-12-8",
     "log": "System info app",
   },

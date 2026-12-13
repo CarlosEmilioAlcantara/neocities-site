@@ -1,7 +1,7 @@
 import "../../window/WindowContainer/WindowContainer.js";
 import "../../window/WindowContent/WindowContent.js";
 import "../../window/TitleBar/TitleBar.js";
-import "../../image/Image.js";
+import "../../ui/Image/Image.js";
 
 class FileWindow extends HTMLElement {
   static get observedAttributes() {

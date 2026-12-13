@@ -8,6 +8,7 @@ import "../../components/apps/Changelog/Changelog.js";
 import "../../components/apps/DateTime/DateTimeApp.js";
 import "../../components/apps/Power/PowerApp.js";
 import "../../components/apps/SiteInfo/SiteInfoApp.js";
+import "../../components/apps/Guestbook/GuestbookApp.js";
 import "../../components/file-manager/FileManager/FileManager.js";
 import "../../components/file-manager/FileWindow/FileWindow.js";
 import "../../components/games/Snake/SnakeGame.js";
@@ -26,6 +27,11 @@ class HomePage extends HTMLElement {
   changelogsIcn = 
     new URL(
       "../../assets/icons/desktop/changelogs.webp", import.meta.url
+    ).href;
+
+  infoIcn = 
+    new URL(
+      "../../assets/icons/desktop/info.webp", import.meta.url
     ).href;
 
   blogsIcn = 
@@ -67,9 +73,19 @@ class HomePage extends HTMLElement {
         <window-icon
           icon="${this.changelogsIcn}"
           title="Changelogs"
-          bottom="13"
+          bottom="${getWindowWidth() > 1536 ? 12 : 13}"
           left="1"
           window="changelogs"
+          widget
+          app
+        ></window-icon>
+
+        <window-icon
+          icon="${this.infoIcn}"
+          title="Guestbook"
+          bottom="${getWindowWidth() > 1536 ? 23 : 27}"
+          left="1"
+          window="guestbook"
           widget
           app
         ></window-icon>
@@ -160,6 +176,7 @@ class HomePage extends HTMLElement {
         <date-time-app></date-time-app>
         <power-app id="power"></power-app>
         <site-info-app id="site-info"></site-info-app>
+        <guest-book-app id="guestbook"></guest-book-app>
       </div>
     `
   }
